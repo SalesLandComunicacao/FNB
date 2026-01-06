@@ -15,7 +15,7 @@ const Hero = () => {
       {/* Glow orb */}
       <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[400px] h-[400px] rounded-full bg-foreground/5 blur-[100px] animate-glow-pulse" />
 
-      <div className="relative z-50 container px-6 text-center">
+      <div className="relative z-10 container px-6 text-center">
         {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 15 }}
