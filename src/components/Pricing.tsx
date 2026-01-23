@@ -249,17 +249,22 @@ const PricingCard = ({ plan, parallax }: PricingCardProps) => {
               ))}
             </ul>
 
-            <Button
-              variant={plan.buttonVariant}
-              size="lg"
-              className="w-full group/button"
-              asChild
-            >
-              <Link to="/aplicar">
-                Quero Aplicar
-                <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-1" />
-              </Link>
-            </Button>
+            <div className="space-y-2">
+              <Button
+                variant={plan.buttonVariant}
+                size="lg"
+                className="w-full group/button relative text-sm sm:text-base"
+                asChild
+              >
+                <Link to="/aplicar">
+                  Quero Aplicar
+                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover/button:translate-x-1" />
+                </Link>
+              </Button>
+              <p className="text-center text-[10px] sm:text-xs text-primary font-semibold">
+                🎁 + Aula Gratuita Completa
+              </p>
+            </div>
           </div>
         </div>
       </motion.div>

@@ -4,6 +4,7 @@ import { OptionCard } from "./OptionCard";
 import { FormInput } from "./FormInput";
 import { ArrowRight, ArrowLeft, Check } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { FreeClassModal } from "@/components/FreeClassModal";
 
 const TOTAL_STEPS = 8;
 
@@ -30,6 +31,7 @@ export function ApplicationForm() {
   });
   const [errors, setErrors] = useState<Partial<FormData>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [showFreeClassModal, setShowFreeClassModal] = useState(false);
   const { toast } = useToast();
 
   const handleSelect = (field: keyof FormData, value: string) => {
@@ -131,6 +133,10 @@ export function ApplicationForm() {
       });
       
       setStep(8);
+      // Mostrar modal de aula gratuita após 1 segundo
+      setTimeout(() => {
+        setShowFreeClassModal(true);
+      }, 1000);
     } catch (error) {
       console.error('Erro ao enviar aplicação:', error);
       toast({
@@ -409,6 +415,12 @@ export function ApplicationForm() {
           )}
         </div>
       </div>
+      
+      {/* Modal de Aula Gratuita */}
+      <FreeClassModal 
+        open={showFreeClassModal} 
+        onOpenChange={setShowFreeClassModal}
+      />
     </div>
   );
 }

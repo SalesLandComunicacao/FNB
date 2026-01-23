@@ -69,15 +69,25 @@ const FinalCTA = () => {
             transition={{ duration: 0.6, delay: 0.3 }}
             className="flex flex-col items-center gap-4"
           >
-            <p className="text-foreground/80 font-display text-lg">
+            <p className="text-foreground/80 font-display text-base sm:text-lg text-center px-4">
               Bem-vindo ao FNB FOUNDERS.
             </p>
-            <Button variant="hero" size="xl" className="group" asChild>
-              <Link to="/aplicar">
-                Garantir Acesso
-                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-              </Link>
-            </Button>
+            <div className="relative">
+              <div className="absolute -top-3 -right-2 sm:-top-2 sm:-right-2 z-10 animate-bounce">
+                <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 sm:px-3 sm:py-1 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-primary-foreground shadow-lg">
+                  🎁 <span className="hidden xs:inline">Ganhe</span> Aula Gratuita
+                </span>
+              </div>
+              <Button variant="hero" size="xl" className="group text-sm sm:text-base" asChild>
+                <Link to="/aplicar">
+                  Garantir Acesso
+                  <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+                </Link>
+              </Button>
+            </div>
+            <span className="text-[10px] sm:text-xs text-muted-foreground text-center px-4">
+              + Receba uma aula completa gratuita ao se candidatar
+            </span>
           </motion.div>
         </motion.div>
       </div>

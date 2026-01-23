@@ -70,14 +70,22 @@ const Hero = () => {
           transition={{ duration: 0.5, delay: 0.4, ease: [0.25, 0.1, 0.25, 1] }}
           className="flex flex-col items-center gap-3"
         >
-          <Button variant="hero" size="xl" className="group" asChild>
-            <Link to="/aplicar">
-              Aplicar para o FNB Founders
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </Button>
-          <span className="text-xs text-muted-foreground">
-            Acesso imediato ao Ecossistema e Templates
+          <div className="relative">
+            <div className="absolute -top-3 -right-2 sm:-top-2 sm:-right-2 z-10 animate-bounce">
+              <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2 py-0.5 sm:px-3 sm:py-1 text-[8px] sm:text-[10px] font-bold uppercase tracking-wider text-primary-foreground shadow-lg">
+                🎁 <span className="hidden xs:inline">Ganhe</span> Aula Gratuita
+              </span>
+            </div>
+            <Button variant="hero" size="xl" className="group text-sm sm:text-base" asChild>
+              <Link to="/aplicar">
+                <span className="hidden sm:inline">Aplicar para o FNB Founders</span>
+                <span className="sm:hidden">Aplicar Agora</span>
+                <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
+              </Link>
+            </Button>
+          </div>
+          <span className="text-[10px] sm:text-xs text-muted-foreground text-center px-4">
+            Acesso imediato ao Ecossistema e Templates + Aula Completa Gratuita
           </span>
         </motion.div>
       </div>
