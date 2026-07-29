@@ -8,21 +8,24 @@ import {
 } from "framer-motion";
 import { useRef, type MouseEvent } from "react";
 import { Button } from "@/components/ui/button";
-import { Check, ArrowRight } from "lucide-react";
+import { Check, ArrowRight, Compass } from "lucide-react";
 import { Link } from "react-router-dom";
 import { cn } from "@/lib/utils";
 
 const benefits = [
-  "Acesso à Trilha Completa (Service → SaaS)",
-  "Acesso ao Banco de Templates N8N",
-  "Acesso às Calls Semanais e Gravações",
-  "Acesso à Comunidade Discord",
+  "Acesso a todos os módulos de aulas gravadas",
+  "Aulas quinzenais de atualização de mercado",
+  "Acesso à comunidade exclusiva no WhatsApp",
+  "Acesso aos nossos templates de solução (copie, cole e venda nossas soluções)",
 ];
+
+const COMMUNITY_URL = "https://fnbfounders.salesland.com.br";
 
 type Plan = {
   id: string;
   title: string;
   badge?: string;
+  originalPrice?: string;
   price: string;
   suffix: string;
   highlight: string;
@@ -34,35 +37,17 @@ type Plan = {
 
 const plans: Plan[] = [
   {
-    id: "monthly",
-    title: "Plano Mensal",
-    badge: "Explorador",
-    price: "97",
-    suffix: "/mês",
-    highlight: "Flexibilidade total, cancele quando quiser.",
-    description: "Entre no ecossistema e evolua no seu ritmo, com suporte intenso da comunidade.",
-    buttonVariant: "cta-outline",
-    features: [
-      "Acesso completo à trilha Service → SaaS",
-      "Presença garantida nas calls táticas semanais",
-      "Vault de templates operacionais e playbooks",
-    ],
-  },
-  {
     id: "annual",
     title: "Plano Anual",
     badge: "Founder",
-    price: "897",
+    originalPrice: "897",
+    price: "297",
     suffix: "/ano",
-    highlight: "Economize 23% e desbloqueie experiências exclusivas.",
+    highlight: "Oferta de lançamento: de R$897,00 por R$297,00 no primeiro ano.",
     description: "Para quem já decidiu operar em alto nível e quer foco total nos próximos 12 meses.",
     buttonVariant: "cta",
     featured: true,
-    features: [
-      "Mentoria de alinhamento trimestral 1:1",
-      "Prioridade em squads de construção e dealflow",
-      'Sala privada "Founders Club" dentro do Discord',
-    ],
+    features: benefits,
   },
 ];
 
@@ -73,7 +58,6 @@ const Pricing = () => {
     offset: ["start end", "end start"],
   });
 
-  const yMonthly = useTransform(scrollYProgress, [0, 1], [120, -80]);
   const yAnnual = useTransform(scrollYProgress, [0, 1], [160, -120]);
 
   return (
@@ -128,9 +112,36 @@ const Pricing = () => {
           </ul>
         </motion.div>
 
-        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-2">
-          <PricingCard plan={plans[0]} parallax={yMonthly} />
-          <PricingCard plan={plans[1]} parallax={yAnnual} />
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6, delay: 0.25 }}
+          className="mx-auto mb-14 max-w-3xl"
+        >
+          <div className="flex flex-col items-center gap-6 rounded-2xl border border-border/60 bg-card/40 p-8 text-center backdrop-blur-sm sm:flex-row sm:text-left">
+            <div className="flex h-14 w-14 flex-shrink-0 items-center justify-center rounded-full bg-primary/15">
+              <Compass className="h-6 w-6 text-primary" />
+            </div>
+            <div className="flex-1">
+              <h3 className="font-display text-lg font-semibold mb-1">
+                Dá um passeio pela comunidade antes de decidir
+              </h3>
+              <p className="text-sm text-foreground/60 leading-relaxed">
+                Explore por dentro como funciona a plataforma FNB Founders — módulos, calls e a comunidade que você vai fazer parte.
+              </p>
+            </div>
+            <Button variant="cta-outline" className="w-full sm:w-auto flex-shrink-0" asChild>
+              <a href={COMMUNITY_URL} target="_blank" rel="noopener noreferrer">
+                Explorar a comunidade
+                <ArrowRight className="h-4 w-4" />
+              </a>
+            </Button>
+          </div>
+        </motion.div>
+
+        <div className="mx-auto grid max-w-md gap-6">
+          <PricingCard plan={plans[0]} parallax={yAnnual} />
         </div>
       </div>
     </section>
@@ -216,6 +227,11 @@ const PricingCard = ({ plan, parallax }: PricingCardProps) => {
             </div>
 
             <div>
+              {plan.originalPrice && (
+                <span className="text-sm text-foreground/40 line-through">
+                  R${plan.originalPrice},00{plan.suffix}
+                </span>
+              )}
               <div className="flex items-end gap-2">
                 <div>
                   <div className="flex items-start gap-1">
