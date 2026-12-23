@@ -19,11 +19,12 @@
 - Banco de teste: não há; nunca gravar no Supabase de produção sem ok do Ives
 
 ## Deploy
-- Vercel (`vercel.json`). Confirmar se o merge na main publica sozinho antes do primeiro merge.
+- Vercel ligada ao GitHub: todo PR gera preview. Tratar o merge na main como deploy em produção
+  (comportamento padrão da integração), então ele só sai com o ok do Ives.
 - O Ives revisa o diff antes do merge.
 
 ## Ganchos pós-merge
-- Conferir o deploy da Vercel
+- Conferir o deploy de produção da Vercel depois do merge
 
 ## Convenções do projeto
 - Vite + React + TypeScript + Tailwind + shadcn
